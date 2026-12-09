@@ -27,6 +27,6 @@ Catatan perkembangan proyek mingguan (Pertemuan 8 – Pertemuan 12):
 | Week | Activities | Status | Person in Charge |
 | :--- | :--- | :--- | :--- |
 | **P8** | Pembuatan repository GitHub, pembagian tugas, penentuan tipe rangka atap (Truss) & asumsi parameter | Completed | All Members |
-| **P9** | Penurunan model matematis keseimbangan gaya ($\sum F_x = 0, \sum F_y = 0$) & penyusunan matriks kekakuan/keseimbangan | In Progress | [Novita Indri Ramadhan i] |
-| **P10** | Implementasi kode Python untuk metode SPL (Gauss/LU & Gauss-Seidel) dan Akar Persamaan | Not Started | [Retnadila Endah Priyono] & [Trista Olivia] |
-| **P11** | Implementasi Regresi, validasi hasil dengan `numpy.linalg.solve`, dan analisis galat | Not Started | [Raka ardian nugraha] & [Muhammad fauzan satryo]
+| **P9** | Penurunan model matematis keseimbangan gaya ($\sum F_x = 0, \sum F_y = 0$) & penyusunan matriks kekakuan/keseimbangan | Selesai | [Novita Indri Ramadhan i] |
+| **P10** | Implementasi kode Python untuk metode SPL (Gauss/LU & Gauss-Seidel) dan Akar Persamaan | Progres | [Retnadila Endah Priyono] & [Trista Olivia] |
+| **P11** | Implementasi Regresi, validasi hasil dengan `numpy.linalg.solve`, dan analisis galat | progres | [Raka ardian nugraha] & [Muhammad fauzan satryo]
