@@ -15,9 +15,9 @@ Berikut adalah pembagian peran dan tanggung jawab untuk masing-masing anggota ti
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Muhammad Fauzan Satryo** | 20250204018` | `fauzansatryo` | **Ketua Kelompok:** Manajemen repository, Implementasi Regresi, validasi hasil dengan `numpy.linalg.solve`, dan analisis galat dan finalisasi dokumentasi. |
 | 2 | **Raka Ardian Nugraha** | `2025020420` | `rakaadriannugraha99` | **Anggota:** Implementasi Regresi, validasi hasil dengan `numpy.linalg.solve`, dan analisis galat`). |
-| 3 | **Retnadila Endah Priyono** | `20250204021` | `RetnadilaEndahPriyono` | **Anggota:** Implementasi metode **Sistem Persamaan Linier (SPL)** (Eliminasi Gauss / Dekomposisi LU) untuk menghitung gaya tiap batang (`src/spl_gauss.py`). |
+| 3 | **Retnadila Endah Priyono** | `20250204021` | `RetnadilaEndahPriyono` | **Anggota:** Implementasi kode Python untuk metode SPL (Gauss/LU & Gauss-Seidel) dan Akar Persamaan (`src/spl_gauss.py`). |
 | 4 | **Novita Indri Ramadhani** | `20250204002` | `NovitaIndri27` | **Anggota:** Penurunan model matematis keseimbangan gaya ($\sum F_x = 0, \sum F_y = 0$) & penyusunan matriks kekakuan/keseimbangan |
-| 5 | **Trista Olivia** | `20250204012` | `TristaOlivia` | **Anggota:** Implementasi metode **Regresi** (hubungan beban vs gaya batang), analisis galat, dan pembuatan visualisasi grafik/tabel (`src/regresi_plot.py` & `figures/`). |
+| 5 | **Trista Olivia** | `20250204012` | `TristaOlivia` | **Anggota:** Implementasi kode Python untuk metode SPL (Gauss/LU & Gauss-Seidel) dan Akar Persamaan (`src/regresi_plot.py` & `figures/`). |
 
 ---
 
