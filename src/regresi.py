@@ -8,7 +8,7 @@ Jalankan: python p11_regresi_validasi_galat.py
 import os
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")
+# matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 np.set_printoptions(precision=4, suppress=True)
@@ -250,4 +250,5 @@ if __name__ == "__main__":
 
     plt.tight_layout()
     plt.savefig("../figures/p11_regresi_validasi_galat.png", dpi=150)
+    plt.show()       
     print("\nGrafik tersimpan: ../figures/p11_regresi_validasi_galat.png")
