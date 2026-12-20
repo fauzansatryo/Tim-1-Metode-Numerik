@@ -337,3 +337,30 @@ print("FBC = Gaya tekan")
 
 print("\nPROGRAM SELESAI")
 
+import matplotlib.pyplot as plt
+
+# Hasil perhitungan
+nama = ['Ax', 'Ay', 'By', 'FAB', 'FAC', 'FBC']
+nilai = [0, 5, 5, 6.667, -8.333, -8.333]
+
+plt.figure(figsize=(9, 5))
+bars = plt.bar(nama, nilai)
+
+plt.axhline(y=0, color='black', linewidth=0.8)
+plt.title('Grafik Hasil Perhitungan Metode Numerik')
+plt.xlabel('Komponen Gaya')
+plt.ylabel('Gaya (kN)')
+plt.grid(axis='y', linestyle='--', alpha=0.5)
+
+# Menampilkan nilai di atas/bawah batang
+for bar, v in zip(bars, nilai):
+    posisi = v + 0.2 if v >= 0 else v - 0.5
+    plt.text(
+        bar.get_x() + bar.get_width()/2,
+        posisi,
+        f'{v:.3f}',
+        ha='center'
+    )
+
+plt.tight_layout()
+plt.show()
