@@ -1,173 +1,134 @@
-{
-  "nbformat": 4,
-  "nbformat_minor": 0,
-  "metadata": {
-    "colab": {
-      "provenance": []
-    },
-    "kernelspec": {
-      "name": "python3",
-      "display_name": "Python 3"
-    },
-    "language_info": {
-      "name": "python"
-    }
-  },
-  "cells": [
-    {
-      "cell_type": "code",
-      "source": [
-        "\n",
-        "import numpy as np\n",
-        "\n",
-        "# Matriks koefisien\n",
-        "A = np.array([\n",
-        "    [8, 0, 0, 0, 0],\n",
-        "    [1, 1, 0, 0, 0],\n",
-        "    [0, 0, 1.2, 0, 0],\n",
-        "    [0, 0, -1, 1, 0],\n",
-        "    [0, 0, -0.8, 0, 1]\n",
-        "], dtype=float)\n",
-        "\n",
-        "# Vektor konstanta\n",
-        "B = np.array([40, 10, 10, 0, 0], dtype=float)\n",
-        "\n",
-        "nama = [\"RB\", \"RA\", \"FAC\", \"FBC\", \"FAB\"]\n",
-        "\n",
-        "\n",
-        "# 1. METODE ELIMINASI GAUSS\n",
-        "def eliminasi_gauss(A, B):\n",
-        "    A = A.copy()\n",
-        "    B = B.copy()\n",
-        "    n = len(B)\n",
-        "\n",
-        "    for i in range(n):\n",
-        "        for j in range(i + 1, n):\n",
-        "            faktor = A[j, i] / A[i, i]\n",
-        "            A[j, i:] -= faktor * A[i, i:]\n",
-        "            B[j] -= faktor * B[i]\n",
-        "\n",
-        "    x = np.zeros(n)\n",
-        "\n",
-        "    for i in range(n - 1, -1, -1):\n",
-        "        x[i] = (B[i] - np.dot(A[i, i+1:], x[i+1:])) / A[i, i]\n",
-        "\n",
-        "    return x\n",
-        "\n",
-        "\n",
-        "# 2. METODE DEKOMPOSISI LU\n",
-        "def dekomposisi_lu(A, B):\n",
-        "    n = len(B)\n",
-        "    L = np.eye(n)\n",
-        "    U = A.copy()\n",
-        "\n",
-        "    for i in range(n):\n",
-        "        for j in range(i + 1, n):\n",
-        "            faktor = U[j, i] / U[i, i]\n",
-        "            L[j, i] = faktor\n",
-        "            U[j, i:] -= faktor * U[i, i:]\n",
-        "\n",
-        "    # Penyelesaian L.Y = B\n",
-        "    Y = np.zeros(n)\n",
-        "    for i in range(n):\n",
-        "        Y[i] = (B[i] - np.dot(L[i, :i], Y[:i])) / L[i, i]\n",
-        "\n",
-        "    # Penyelesaian U.X = Y\n",
-        "    X = np.zeros(n)\n",
-        "    for i in range(n - 1, -1, -1):\n",
-        "        X[i] = (Y[i] - np.dot(U[i, i+1:], X[i+1:])) / U[i, i]\n",
-        "\n",
-        "    return X\n",
-        "\n",
-        "\n",
-        "# 3. METODE GAUSS-SEIDEL\n",
-        "def gauss_seidel(A, B, tol=1e-10, max_iter=1000):\n",
-        "    n = len(B)\n",
-        "    x = np.zeros(n)\n",
-        "\n",
-        "    for iterasi in range(max_iter):\n",
-        "        x_lama = x.copy()\n",
-        "\n",
-        "        for i in range(n):\n",
-        "            jumlah = np.dot(A[i, :i], x[:i])\n",
-        "            jumlah += np.dot(A[i, i+1:], x_lama[i+1:])\n",
-        "            x[i] = (B[i] - jumlah) / A[i, i]\n",
-        "\n",
-        "        if np.linalg.norm(x - x_lama, np.inf) < tol:\n",
-        "            return x, iterasi + 1\n",
-        "\n",
-        "    return x, max_iter\n",
-        "\n",
-        "\n",
-        "# Menjalankan semua metode SPL\n",
-        "hasil_gauss = eliminasi_gauss(A, B)\n",
-        "hasil_lu = dekomposisi_lu(A, B)\n",
-        "hasil_gs, iterasi = gauss_seidel(A, B)\n",
-        "\n",
-        "print(\"HASIL PERHITUNGAN SPL\")\n",
-        "print(\"--------------------------------\")\n",
-        "\n",
-        "for i in range(len(nama)):\n",
-        "    print(f\"{nama[i]} = {hasil_gauss[i]:.4f} kN\")\n",
-        "\n",
-        "print(\"\\nJumlah iterasi Gauss-Seidel:\", iterasi)\n",
-        "\n",
-        "\n",
-        "# 4. METODE AKAR PERSAMAAN - BISECTION\n",
-        "def fungsi(F):\n",
-        "    return 1.2 * F - 10\n",
-        "\n",
-        "def bisection(a, b, tol=1e-8):\n",
-        "    if fungsi(a) * fungsi(b) >= 0:\n",
-        "        raise ValueError(\"Interval tidak mengurung akar.\")\n",
-        "\n",
-        "    while abs(b - a) > tol:\n",
-        "        c = (a + b) / 2\n",
-        "\n",
-        "        if fungsi(a) * fungsi(c) < 0:\n",
-        "            b = c\n",
-        "        else:\n",
-        "            a = c\n",
-        "\n",
-        "    return (a + b) / 2\n",
-        "\n",
-        "akar = bisection(8, 9)\n",
-        "\n",
-        "print(\"\\nHASIL METODE BISECTION\")\n",
-        "print(\"--------------------------------\")\n",
-        "print(\"Akar persamaan =\", round(akar, 6), \"kN\")\n",
-        "print(\"Nilai fungsi =\", fungsi(akar))\n"
-      ],
-      "metadata": {
-        "colab": {
-          "base_uri": "https://localhost:8080/"
-        },
-        "id": "_aw3lcHhfLe9",
-        "outputId": "c5896cb7-1142-4b6a-f6eb-63ed0ea2a412"
-      },
-      "execution_count": 3,
-      "outputs": [
-        {
-          "output_type": "stream",
-          "name": "stdout",
-          "text": [
-            "HASIL PERHITUNGAN SPL\n",
-            "--------------------------------\n",
-            "RB = 5.0000 kN\n",
-            "RA = 5.0000 kN\n",
-            "FAC = 8.3333 kN\n",
-            "FBC = 8.3333 kN\n",
-            "FAB = 6.6667 kN\n",
-            "\n",
-            "Jumlah iterasi Gauss-Seidel: 2\n",
-            "\n",
-            "HASIL METODE BISECTION\n",
-            "--------------------------------\n",
-            "Akar persamaan = 8.333333 kN\n",
-            "Nilai fungsi = -1.4901164746561335e-09\n"
-          ]
-        }
-      ]
-    }
-  ]
-}
+# -*- coding: utf-8 -*-
+"""Untitled7.ipynb
+
+Automatically generated by Colab.
+
+Original file is located at
+    https://colab.research.google.com/drive/1oJq6CYIMz_SRYcqHvcXzMz0zn-yLAeLZ
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# =====================================
+# 1. FUNGSI AKAR PERSAMAAN
+# =====================================
+
+def f(F):
+    return 1.2 * F - 10
+
+# Interval awal
+a = 8
+b = 9
+
+# Toleransi
+tol = 0.000001
+
+# =====================================
+# 2. METODE BISEKSI
+# =====================================
+
+if f(a) * f(b) >= 0:
+    print("Interval tidak memenuhi syarat!")
+else:
+    iterasi = 0
+    data_iterasi = []
+
+    print("TABEL ITERASI METODE BISEKSI")
+    print("-" * 65)
+    print("Iterasi |    a    |    b    |    Fr    |   f(Fr)")
+    print("-" * 65)
+
+    while (b-a)/2 > tol:
+        Fr = (a+b)/2
+        iterasi += 1
+
+        data_iterasi.append([iterasi, a, b, Fr, f(Fr)])
+
+        print(f"{iterasi:4d} | {a:.6f} | {b:.6f} | "
+              f"{Fr:.6f} | {f(Fr):.6f}")
+
+        if f(a) * f(Fr) < 0:
+            b = Fr
+        else:
+            a = Fr
+
+    akar = (a+b)/2
+
+    print("-" * 65)
+    print("\nHASIL PERHITUNGAN")
+    print("Akar persamaan =", round(akar, 6), "kN")
+    print("Nilai fungsi =", f(akar))
+    print("Jumlah iterasi =", iterasi)
+
+
+# =====================================
+# 3. MEMBUAT GRAFIK FUNGSI
+# =====================================
+
+F = np.linspace(7, 10, 200)
+Y = f(F)
+
+plt.figure(figsize=(10, 6))
+
+# Grafik fungsi
+plt.plot(F, Y, label="f(F) = 1.2F - 10",
+         linewidth=2)
+
+# Garis sumbu X dan Y
+plt.axhline(0, color="black", linewidth=1)
+plt.axvline(0, color="black", linewidth=1)
+
+# Titik akar persamaan
+plt.scatter(akar, f(akar), color="red",
+            s=90, zorder=5,
+            label=f"Akar = {akar:.6f} kN")
+
+# Garis bantu titik akar
+plt.axvline(akar, color="red",
+            linestyle="--", alpha=0.7)
+
+# Garis bantu titik awal
+plt.scatter([8, 9], [f(8), f(9)],
+            color="green", s=60,
+            label="Interval awal")
+
+# Keterangan grafik
+plt.annotate(
+    f"F = {akar:.4f} kN",
+    xy=(akar, 0),
+    xytext=(8.65, -1.5),
+    arrowprops=dict(arrowstyle="->")
+)
+
+plt.title("Grafik Akar Persamaan Metode Bisection")
+plt.xlabel("Gaya Batang (kN)")
+plt.ylabel("Nilai Fungsi f(F)")
+plt.grid(True, linestyle="--", alpha=0.5)
+plt.legend()
+plt.tight_layout()
+plt.show()
+
+
+# =====================================
+# 4. GRAFIK KONVERGENSI ITERASI
+# =====================================
+
+nomor = [data[0] for data in data_iterasi]
+nilai_akar = [data[3] for data in data_iterasi]
+
+plt.figure(figsize=(10, 5))
+
+plt.plot(nomor, nilai_akar, marker="o",
+         linewidth=2, label="Nilai pendekatan akar")
+
+plt.axhline(10/1.2, color="red",
+            linestyle="--", label="Akar sebenarnya")
+
+plt.title("Grafik Konvergensi Metode Bisection")
+plt.xlabel("Jumlah Iterasi")
+plt.ylabel("Pendekatan Akar (kN)")
+plt.grid(True, linestyle="--", alpha=0.5)
+plt.legend()
+plt.tight_layout()
+plt.show()
