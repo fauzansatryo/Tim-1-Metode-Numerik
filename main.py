@@ -25,7 +25,7 @@ MODUL = {
     "spl":     ("SPL: Eliminasi Gauss, Dekomposisi LU, Gauss-Seidel (P10)", "spl_gauss.py"),
     "akar":    ("Akar persamaan: Bagi Dua, Newton-Raphson, Secant (P10)", "akar_persamaan.py"),
     "regresi": ("Regresi, validasi numpy.linalg.solve, analisis galat (P11)",
-                "p11_regresi_validasi_galat.py"),
+                "regresi.py"),
 }
 
 
